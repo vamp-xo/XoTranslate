@@ -1,0 +1,119 @@
+{
+    "app": {
+        "title": "XoTranslate"
+    },
+    "titlebar": {
+        "settings": "Einstellungen",
+        "history": "Verlauf",
+        "minimize": "Minimieren",
+        "close": "Schließen"
+    },
+    "status": {
+        "ready": "Bereit",
+        "searching": "Suche nach Crossout-Protokollen...",
+        "foundLogs": "Protokolle gefunden unter:",
+        "monitoring": "Überwachung:",
+        "watching": "Warte auf neue Nachrichten...",
+        "stopped": "Überwachung gestoppt",
+        "starting": "Starten..."
+    },
+    "buttons": {
+        "start": "Start",
+        "stop": "Stopp",
+        "starting": "Starten...",
+        "stopping": "Stoppen..."
+    },
+    "filters": {
+        "general": "Allgemein",
+        "search": "Suche",
+        "battle": "Kampf",
+        "clan": "Clan",
+        "party": "Gruppe",
+        "private": "Privat"
+    },
+    "welcome": {
+        "title": "Willkommen bei XoTranslate",
+        "subtitle": "Klicken Sie auf \"Start\", um die Überwachung von Chat-Nachrichten zu beginnen.",
+        "feature1": "Wählen Sie die Zielsprache für Übersetzungen in den Einstellungen.",
+        "feature2": "Melden Sie Probleme und erhalten Sie Updates hier:",
+        "feature3": "XoTranslate verwendet keine Spiel-Hooks, es liest einfach Ihr Chat-Protokoll.",
+        "feature4": "Erstellt von V A M P",
+        "discord": "Discord-Server"
+    },
+    "settings": {
+        "title": "Einstellungen",
+        "close": "Schließen",
+        "save": "Einstellungen speichern",
+        "translationLanguage": "Übersetzungssprache:",
+        "interfaceLanguage": "Schnittstellensprache:",
+        "windowOpacity": "Fenster-Transparenz:",
+        "fontSize": "Schriftgröße:",
+        "theme": "Thema:",
+        "alwaysOnTop": "Immer im Vordergrund",
+        "autoScroll": "Automatisches Scrollen zu neuen Nachrichten",
+        "showTimestamps": "Zeitstempel anzeigen",
+        "showOriginal": "Original-Nachricht anzeigen",
+        "saveHistory": "Chat-Verlauf speichern",
+        "maxHistoryLines": "Maximale Verlaufszeilen:",
+        "selectPath": "Crossout-Protokollpfad auswählen",
+        "pathAuto": "Pfad: Automatische Erkennung"
+    },
+    "themes": {
+        "dark": "Dunkel",
+        "light": "Hell",
+        "blue": "Blau",
+        "purple": "Mitternachtslila",
+        "green": "Waldgrün",
+        "sunset": "Sonnenuntergang Orange",
+        "contrast": "Hoher Kontrast"
+    },
+    "fontSizes": {
+        "small": "Klein",
+        "medium": "Mittel",
+        "large": "Groß"
+    },
+    "languages": {
+        "en": "Englisch",
+        "ru": "Russisch",
+        "fr": "Französisch",
+        "es": "Spanisch",
+        "it": "Italienisch",
+        "de": "Deutsch",
+        "tr": "Türkisch",
+        "pt": "Portugiesisch",
+        "ja": "Japanisch",
+        "ko": "Koreanisch",
+        "zh": "Chinesisch"
+    },
+    "history": {
+        "title": "Chat-Verlauf",
+        "close": "Schließen",
+        "export": "Exportieren",
+        "clearAll": "Alles löschen",
+        "searchPlaceholder": "Im Verlauf suchen...",
+        "noHistory": "Kein Verlauf verfügbar",
+        "noMatches": "Keine Übereinstimmungen gefunden"
+    },
+    "search": {
+        "placeholder": "Nachrichten suchen...",
+        "search": "Suchen",
+        "clear": "Löschen"
+    },
+    "messages": {
+        "original": "Original:",
+        "settingsSaved": "Einstellungen erfolgreich gespeichert!",
+        "pathUpdated": "Protokollpfad aktualisiert!",
+        "historyExported": "Verlauf erfolgreich exportiert!",
+        "historyCleared": "Verlauf gelöscht!",
+        "confirmClearHistory": "Sind Sie sicher, dass Sie den gesamten Chat-Verlauf löschen möchten?",
+        "failedToStart": "Start fehlgeschlagen"
+    },
+    "errors": {
+        "noLogs": "Crossout-Protokollverzeichnis konnte nicht gefunden werden. Bitte wählen Sie es manuell aus.",
+        "noChatLog": "chat.log nicht gefunden. Bitte schreiben Sie etwas im Spiel-Chat und versuchen Sie es erneut.",
+        "translationError": "Übersetzungsfehler",
+        "chatWatcherError": "Chat-Überwachungsfehler",
+        "startFailed": "Start fehlgeschlagen",
+        "readError": "Fehler beim Lesen der Datei"
+    }
+}

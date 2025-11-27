@@ -2,6 +2,19 @@
 let settings = {};
 let isWatching = false;
 let messageCount = 0;
+let translations = {};
+let currentLocale = 'en';
+
+// Language codes and flag SVG paths
+const languages = {
+  'en': { code: 'EN', name: 'English', flag: 'assets/flags/gb.svg' },
+  'ru': { code: 'RU', name: 'Russian', flag: 'assets/flags/ru.svg' },
+  'fr': { code: 'FR', name: 'French', flag: 'assets/flags/fr.svg' },
+  'de': { code: 'DE', name: 'German', flag: 'assets/flags/de.svg' }
+};
+
+// Available languages in order for cycling
+const availableLanguages = ['en', 'ru', 'fr', 'de'];
 
 // DOM Elements
 const elements = {
@@ -23,6 +36,7 @@ const elements = {
   filterPrivate: document.getElementById('filterPrivate'),
 
   // Window controls
+  languageBtn: document.getElementById('languageBtn'),
   minimizeBtn: document.getElementById('minimizeBtn'),
   closeBtn: document.getElementById('closeBtn'),
 
@@ -32,6 +46,7 @@ const elements = {
   closeSettingsBtn: document.getElementById('closeSettingsBtn'),
   saveSettingsBtn: document.getElementById('saveSettingsBtn'),
   languageSelect: document.getElementById('languageSelect'),
+  languageDropdown: document.getElementById('languageDropdown'),
   opacitySlider: document.getElementById('opacitySlider'),
   opacityValue: document.getElementById('opacityValue'),
   fontSizeSelect: document.getElementById('fontSizeSelect'),
@@ -63,9 +78,66 @@ const elements = {
 
 // Initialize
 async function initialize() {
+  await loadTranslations();
   await loadSettings();
   setupEventListeners();
   applySettings();
+  updateUI();
+}
+
+// Load translations
+async function loadTranslations() {
+  currentLocale = await window.api.i18nGetLocale();
+  translations = await window.api.i18nGetTranslations();
+  console.log(`[Renderer] Loaded locale: ${currentLocale}`);
+}
+
+// Helper function to get translation
+function t(key) {
+  const keys = key.split('.');
+  let value = translations;
+
+  for (const k of keys) {
+    value = value?.[k];
+    if (value === undefined) {
+      console.warn(`Translation missing: ${key}`);
+      return key;
+    }
+  }
+
+  return value;
+}
+
+// Update UI with current translations
+function updateUI() {
+  // Update language button flag image
+  if (elements.languageBtn) {
+    const lang = languages[currentLocale];
+    const flagImg = document.getElementById('currentFlag');
+    if (flagImg) {
+      flagImg.src = lang.flag;
+      flagImg.alt = lang.code;
+    }
+    elements.languageBtn.title = `Language: ${lang.name}`;
+  }
+
+  // Update all elements with data-i18n attribute
+  document.querySelectorAll('[data-i18n]').forEach(element => {
+    const key = element.getAttribute('data-i18n');
+    element.textContent = t(key);
+  });
+
+  // Update title attributes
+  document.querySelectorAll('[data-i18n-title]').forEach(element => {
+    const key = element.getAttribute('data-i18n-title');
+    element.title = t(key);
+  });
+
+  // Update placeholders
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+    const key = element.getAttribute('data-i18n-placeholder');
+    element.placeholder = t(key);
+  });
 }
 
 // Load settings from main process
@@ -124,6 +196,25 @@ function setupEventListeners() {
   });
   elements.selectPathBtn.addEventListener('click', handleSelectPath);
 
+  // Language dropdown
+  elements.languageBtn.addEventListener('click', toggleLanguageDropdown);
+
+  // Language options
+  document.querySelectorAll('.language-option').forEach(option => {
+    option.addEventListener('click', async (e) => {
+      const lang = e.currentTarget.getAttribute('data-lang');
+      await changeLanguage(lang);
+      hideLanguageDropdown();
+    });
+  });
+
+  // Close dropdown when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.language-selector')) {
+      hideLanguageDropdown();
+    }
+  });
+
   // History
   elements.historyBtn.addEventListener('click', handleShowHistory);
   elements.closeHistoryBtn.addEventListener('click', () => hideModal('history'));
@@ -148,7 +239,7 @@ function setupEventListeners() {
 // Handle start watching
 async function handleStart() {
   elements.startBtn.disabled = true;
-  elements.startBtn.textContent = 'Starting...';
+  elements.startBtn.textContent = t('buttons.starting');
 
   const result = await window.api.startWatching();
 
@@ -157,7 +248,7 @@ async function handleStart() {
     elements.startBtn.style.display = 'none';
     elements.stopBtn.style.display = 'inline-block';
     elements.stopBtn.disabled = false;
-    elements.stopBtn.textContent = 'Stop';
+    elements.stopBtn.textContent = t('buttons.stop');
 
     // Clear welcome message
     const welcomeMsg = elements.chatContainer.querySelector('.welcome-message');
@@ -166,15 +257,15 @@ async function handleStart() {
     }
   } else {
     elements.startBtn.disabled = false;
-    elements.startBtn.textContent = 'Start';
-    showError(`Failed to start: ${result.error}`);
+    elements.startBtn.textContent = t('buttons.start');
+    showError(`${t('messages.failedToStart')}: ${result.error}`);
   }
 }
 
 // Handle stop watching
 function handleStop() {
   elements.stopBtn.disabled = true;
-  elements.stopBtn.textContent = 'Stopping...';
+  elements.stopBtn.textContent = t('buttons.stopping');
 
   window.api.stopWatching();
 
@@ -182,7 +273,7 @@ function handleStop() {
   elements.stopBtn.style.display = 'none';
   elements.startBtn.style.display = 'inline-block';
   elements.startBtn.disabled = false;
-  elements.startBtn.textContent = 'Start';
+  elements.startBtn.textContent = t('buttons.start');
 }
 
 // Handle incoming chat message
@@ -241,7 +332,7 @@ function createMessageElement(message) {
   if (settings.showOriginal && message.text !== message.translatedText) {
     const original = document.createElement('div');
     original.className = 'message-original';
-    original.textContent = `Original: ${message.text}`;
+    original.textContent = `${t('messages.original')} ${message.text}`;
     div.appendChild(original);
   }
 
@@ -250,7 +341,24 @@ function createMessageElement(message) {
 
 // Handle status updates
 function handleStatus(status) {
-  elements.statusText.textContent = status.message;
+  // Translate status message if it's a known key
+  const statusKey = status.message.toLowerCase().replace(/[^a-z]/g, '');
+  let translatedMessage = status.message;
+
+  // Try to find translation for common status messages
+  const statusMap = {
+    'watchingfornewmessages': 'status.watching',
+    'stoppedwatching': 'status.stopped',
+    'ready': 'status.ready',
+    'starting': 'status.starting',
+    'searchingforcrossoutlogs': 'status.searching'
+  };
+
+  if (statusMap[statusKey]) {
+    translatedMessage = t(statusMap[statusKey]);
+  }
+
+  elements.statusText.textContent = translatedMessage;
 
   const icon = elements.statusBar.querySelector('.status-icon');
   icon.className = 'status-icon';
@@ -295,6 +403,33 @@ function showSuccess(message) {
   setTimeout(() => successDiv.remove(), 3000);
 }
 
+// Toggle language dropdown
+function toggleLanguageDropdown(e) {
+  e.stopPropagation();
+  const dropdown = elements.languageDropdown;
+  dropdown.classList.toggle('hidden');
+}
+
+// Hide language dropdown
+function hideLanguageDropdown() {
+  elements.languageDropdown.classList.add('hidden');
+}
+
+// Change language
+async function changeLanguage(newLocale) {
+  console.log(`[Renderer] Changing language to: ${newLocale}`);
+
+  const result = await window.api.i18nSetLocale(newLocale);
+
+  if (result.success) {
+    currentLocale = result.locale;
+    translations = await window.api.i18nGetTranslations();
+    updateUI();
+
+    await window.api.updateSettings({ interfaceLanguage: newLocale });
+  }
+}
+
 // Handle save settings
 async function handleSaveSettings() {
   const newSettings = {
@@ -321,7 +456,7 @@ async function handleSaveSettings() {
   settings = await window.api.updateSettings(newSettings);
   applySettings();
   hideModal('settings');
-  showSuccess('Settings saved successfully!');
+  showSuccess(t('messages.settingsSaved'));
 }
 
 // Handle select path
@@ -329,8 +464,8 @@ async function handleSelectPath() {
   const result = await window.api.selectLogPath();
 
   if (result.success) {
-    elements.currentPath.textContent = `Path: ${result.path}`;
-    showSuccess('Log path updated!');
+    elements.currentPath.textContent = `${t('settings.pathAuto').split(':')[0]}: ${result.path}`;
+    showSuccess(t('messages.pathUpdated'));
   }
 }
 
@@ -341,7 +476,7 @@ async function handleShowHistory() {
   elements.historyContainer.innerHTML = '';
 
   if (history.length === 0) {
-    elements.historyContainer.innerHTML = '<p class="history-empty">No history available</p>';
+    elements.historyContainer.innerHTML = `<p class="history-empty">${t('history.noHistory')}</p>`;
   } else {
     history.forEach(message => {
       const messageElement = createMessageElement(message);
@@ -357,16 +492,16 @@ async function handleExportHistory() {
   const result = await window.api.exportHistory();
 
   if (result.success) {
-    showSuccess('History exported successfully!');
+    showSuccess(t('messages.historyExported'));
   }
 }
 
 // Handle clear history
 async function handleClearHistory() {
-  if (confirm('Are you sure you want to clear all chat history?')) {
+  if (confirm(t('messages.confirmClearHistory'))) {
     await window.api.clearHistory();
-    elements.historyContainer.innerHTML = '<p class="history-empty">No history available</p>';
-    showSuccess('History cleared!');
+    elements.historyContainer.innerHTML = `<p class="history-empty">${t('history.noHistory')}</p>`;
+    showSuccess(t('messages.historyCleared'));
   }
 }
 
@@ -384,7 +519,7 @@ async function handleHistorySearch(e) {
   elements.historyContainer.innerHTML = '';
 
   if (results.length === 0) {
-    elements.historyContainer.innerHTML = '<p class="history-empty">No matches found</p>';
+    elements.historyContainer.innerHTML = `<p class="history-empty">${t('history.noMatches')}</p>`;
   } else {
     results.forEach(message => {
       const messageElement = createMessageElement(message);

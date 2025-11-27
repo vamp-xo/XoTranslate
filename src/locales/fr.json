@@ -1,0 +1,119 @@
+{
+    "app": {
+        "title": "XoTranslate"
+    },
+    "titlebar": {
+        "settings": "Paramètres",
+        "history": "Historique",
+        "minimize": "Réduire",
+        "close": "Fermer"
+    },
+    "status": {
+        "ready": "Prêt",
+        "searching": "Recherche des journaux Crossout...",
+        "foundLogs": "Journaux trouvés à :",
+        "monitoring": "Surveillance :",
+        "watching": "En attente de nouveaux messages...",
+        "stopped": "Surveillance arrêtée",
+        "starting": "Démarrage..."
+    },
+    "buttons": {
+        "start": "Démarrer",
+        "stop": "Arrêter",
+        "starting": "Démarrage...",
+        "stopping": "Arrêt en cours..."
+    },
+    "filters": {
+        "general": "Général",
+        "search": "Recherche",
+        "battle": "Bataille",
+        "clan": "Clan",
+        "party": "Groupe",
+        "private": "Privé"
+    },
+    "welcome": {
+        "title": "Bienvenue sur XoTranslate",
+        "subtitle": "Cliquez sur \"Démarrer\" pour commencer la surveillance des messages du chat.",
+        "feature1": "Sélectionnez la langue de traduction dans les paramètres.",
+        "feature2": "Signalez les problèmes et recevez les mises à jour ici :",
+        "feature3": "XoTranslate n'utilise pas de hooks de jeu, il lit simplement votre journal de chat.",
+        "feature4": "Créé par V A M P",
+        "discord": "Serveur Discord"
+    },
+    "settings": {
+        "title": "Paramètres",
+        "close": "Fermer",
+        "save": "Enregistrer les paramètres",
+        "translationLanguage": "Langue de traduction :",
+        "interfaceLanguage": "Langue de l'interface :",
+        "windowOpacity": "Opacité de la fenêtre :",
+        "fontSize": "Taille de police :",
+        "theme": "Thème :",
+        "alwaysOnTop": "Toujours au premier plan",
+        "autoScroll": "Défilement automatique vers les nouveaux messages",
+        "showTimestamps": "Afficher les horodatages",
+        "showOriginal": "Afficher le message original",
+        "saveHistory": "Enregistrer l'historique du chat",
+        "maxHistoryLines": "Nombre maximum de lignes d'historique :",
+        "selectPath": "Sélectionner le chemin des journaux Crossout",
+        "pathAuto": "Chemin : Détection automatique"
+    },
+    "themes": {
+        "dark": "Sombre",
+        "light": "Clair",
+        "blue": "Bleu",
+        "purple": "Violet Minuit",
+        "green": "Vert Forêt",
+        "sunset": "Orange Couchant",
+        "contrast": "Contraste Élevé"
+    },
+    "fontSizes": {
+        "small": "Petite",
+        "medium": "Moyenne",
+        "large": "Grande"
+    },
+    "languages": {
+        "en": "Anglais",
+        "ru": "Russe",
+        "fr": "Français",
+        "es": "Espagnol",
+        "it": "Italien",
+        "de": "Allemand",
+        "tr": "Turc",
+        "pt": "Portugais",
+        "ja": "Japonais",
+        "ko": "Coréen",
+        "zh": "Chinois"
+    },
+    "history": {
+        "title": "Historique du chat",
+        "close": "Fermer",
+        "export": "Exporter",
+        "clearAll": "Tout effacer",
+        "searchPlaceholder": "Rechercher dans l'historique...",
+        "noHistory": "Aucun historique disponible",
+        "noMatches": "Aucun résultat trouvé"
+    },
+    "search": {
+        "placeholder": "Rechercher des messages...",
+        "search": "Rechercher",
+        "clear": "Effacer"
+    },
+    "messages": {
+        "original": "Original :",
+        "settingsSaved": "Paramètres enregistrés avec succès !",
+        "pathUpdated": "Chemin du journal mis à jour !",
+        "historyExported": "Historique exporté avec succès !",
+        "historyCleared": "Historique effacé !",
+        "confirmClearHistory": "Êtes-vous sûr de vouloir effacer tout l'historique du chat ?",
+        "failedToStart": "Échec du démarrage"
+    },
+    "errors": {
+        "noLogs": "Impossible de trouver le répertoire des journaux Crossout. Veuillez le sélectionner manuellement.",
+        "noChatLog": "chat.log introuvable. Veuillez écrire quelque chose dans le chat du jeu et réessayer.",
+        "translationError": "Erreur de traduction",
+        "chatWatcherError": "Erreur du surveillant de chat",
+        "startFailed": "Échec du démarrage",
+        "readError": "Erreur de lecture du fichier"
+    }
+}

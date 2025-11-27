@@ -17,10 +17,29 @@
       <span class="titlebar-title">XoTranslate</span>
     </div>
     <div class="titlebar-controls">
-      <button class="titlebar-button" id="settingsBtn" title="Settings">⚙️</button>
-      <button class="titlebar-button" id="historyBtn" title="History">📜</button>
-      <button class="titlebar-button" id="minimizeBtn" title="Minimize">─</button>
-      <button class="titlebar-button close" id="closeBtn" title="Close">✕</button>
+      <div class="language-selector">
+        <button class="titlebar-button language-btn" id="languageBtn" title="Change Language">
+          <img src="assets/flags/gb.svg" class="flag-icon" id="currentFlag" alt="EN">
+        </button>
+        <div class="language-dropdown hidden" id="languageDropdown">
+          <button class="language-option" data-lang="en">
+            <img src="assets/flags/gb.svg" class="flag-icon"> English
+          </button>
+          <button class="language-option" data-lang="ru">
+            <img src="assets/flags/ru.svg" class="flag-icon"> Русский
+          </button>
+          <button class="language-option" data-lang="fr">
+            <img src="assets/flags/fr.svg" class="flag-icon"> Français
+          </button>
+          <button class="language-option" data-lang="de">
+            <img src="assets/flags/de.svg" class="flag-icon"> Deutsch
+          </button>
+        </div>
+      </div>
+      <button class="titlebar-button" id="settingsBtn" title="Settings" data-i18n-title="titlebar.settings">⚙️</button>
+      <button class="titlebar-button" id="historyBtn" title="History" data-i18n-title="titlebar.history">📜</button>
+      <button class="titlebar-button" id="minimizeBtn" title="Minimize" data-i18n-title="titlebar.minimize">─</button>
+      <button class="titlebar-button close" id="closeBtn" title="Close" data-i18n-title="titlebar.close">✕</button>
     </div>
   </div>
 
@@ -29,59 +48,60 @@
     <!-- Status Bar -->
     <div class="status-bar" id="statusBar">
       <span class="status-icon">●</span>
-      <span class="status-text" id="statusText">Ready</span>
-      <button class="btn-small" id="startBtn">Start</button>
-      <button class="btn-small" id="stopBtn" disabled>Stop</button>
+      <span class="status-text" id="statusText" data-i18n="status.ready">Ready</span>
+      <button class="btn-small" id="startBtn" data-i18n="buttons.start">Start</button>
+      <button class="btn-small" id="stopBtn" disabled data-i18n="buttons.stop">Stop</button>
     </div>
 
     <!-- Filter Bar -->
     <div class="filter-bar" id="filterBar">
       <label class="filter-item">
         <input type="checkbox" id="filterGeneral" checked>
-        <span>General</span>
+        <span data-i18n="filters.general">General</span>
       </label>
       <label class="filter-item">
         <input type="checkbox" id="filterSearch" checked>
-        <span>Search</span>
+        <span data-i18n="filters.search">Search</span>
       </label>
       <label class="filter-item">
         <input type="checkbox" id="filterBattle" checked>
-        <span>Battle</span>
+        <span data-i18n="filters.battle">Battle</span>
       </label>
       <label class="filter-item">
         <input type="checkbox" id="filterClan" checked>
-        <span>Clan</span>
+        <span data-i18n="filters.clan">Clan</span>
       </label>
       <label class="filter-item">
         <input type="checkbox" id="filterParty" checked>
-        <span>Party</span>
+        <span data-i18n="filters.party">Party</span>
       </label>
       <label class="filter-item">
         <input type="checkbox" id="filterPrivate" checked>
-        <span>Private</span>
+        <span data-i18n="filters.private">Private</span>
       </label>
     </div>
 
     <!-- Chat Messages -->
     <div class="chat-container" id="chatContainer">
       <div class="welcome-message">
-        <h2>Welcome to XoTranslate</h2>
-        <p>Click "Start" to begin monitoring chat messages.</p>
+        <h2 data-i18n="welcome.title">Welcome to XoTranslate</h2>
+        <p data-i18n="welcome.subtitle">Click "Start" to begin monitoring chat messages.</p>
         <ul>
-          <li>Select the language to translate to in the settings.</li>
-          <li>Report issues and receive updates here: <a href="#" class="external-link"
-              data-url="https://discord.gg/mGqZPDPkYR">Discord Server</a></li>
-          <li>XoTranslate does not perform game hooks, it simply pulls your chat log.</li>
-          <li>Made by V A M P</li>
+          <li data-i18n="welcome.feature1">Select the language to translate to in the settings.</li>
+          <li><span data-i18n="welcome.feature2">Report issues and receive updates here:</span> <a href="#"
+              class="external-link" data-url="https://discord.gg/mGqZPDPkYR" data-i18n="welcome.discord">Discord
+              Server</a></li>
+          <li data-i18n="welcome.feature3">XoTranslate does not perform game hooks, it simply pulls your chat log.</li>
+          <li data-i18n="welcome.feature4">Made by V A M P</li>
         </ul>
       </div>
     </div>
 
     <!-- Search Bar (Hidden by default) -->
     <div class="search-bar hidden" id="searchBar">
-      <input type="text" id="searchInput" placeholder="Search messages...">
-      <button id="searchBtn">🔍</button>
-      <button id="clearSearchBtn">✕</button>
+      <input type="text" id="searchInput" placeholder="Search messages..." data-i18n-placeholder="search.placeholder">
+      <button id="searchBtn" data-i18n="search.search">🔍</button>
+      <button id="clearSearchBtn" data-i18n="search.clear">✕</button>
     </div>
   </div>
 
@@ -89,12 +109,12 @@
   <div class="modal hidden" id="settingsModal">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>Settings</h2>
+        <h2 data-i18n="settings.title">Settings</h2>
         <button class="modal-close" id="closeSettingsBtn">✕</button>
       </div>
       <div class="modal-body">
         <div class="setting-group">
-          <label for="languageSelect">Translation Language:</label>
+          <label for="languageSelect" data-i18n="settings.translationLanguage">Translation Language:</label>
           <select id="languageSelect">
             <option value="en">English</option>
             <option value="fr">Français</option>
@@ -111,79 +131,80 @@
         </div>
 
         <div class="setting-group">
-          <label for="opacitySlider">Window Opacity: <span id="opacityValue">85%</span></label>
+          <label for="opacitySlider" data-i18n="settings.windowOpacity">Window Opacity: <span
+              id="opacityValue">85%</span></label>
           <input type="range" id="opacitySlider" min="30" max="100" value="85">
         </div>
 
         <div class="setting-group">
-          <label for="fontSizeSelect">Font Size:</label>
+          <label for="fontSizeSelect" data-i18n="settings.fontSize">Font Size:</label>
           <select id="fontSizeSelect">
-            <option value="small">Small</option>
-            <option value="medium">Medium</option>
-            <option value="large">Large</option>
+            <option value="small" data-i18n="fontSizes.small">Small</option>
+            <option value="medium" data-i18n="fontSizes.medium">Medium</option>
+            <option value="large" data-i18n="fontSizes.large">Large</option>
           </select>
         </div>
 
         <div class="setting-group">
-          <label for="themeSelect">Theme:</label>
+          <label for="themeSelect" data-i18n="settings.theme">Theme:</label>
           <select id="themeSelect">
-            <option value="dark">Dark</option>
-            <option value="light">Light</option>
-            <option value="blue">Blue</option>
-            <option value="purple">Midnight Purple</option>
-            <option value="green">Forest Green</option>
-            <option value="sunset">Sunset Orange</option>
-            <option value="contrast">High Contrast</option>
+            <option value="dark" data-i18n="themes.dark">Dark</option>
+            <option value="light" data-i18n="themes.light">Light</option>
+            <option value="blue" data-i18n="themes.blue">Blue</option>
+            <option value="purple" data-i18n="themes.purple">Midnight Purple</option>
+            <option value="green" data-i18n="themes.green">Forest Green</option>
+            <option value="sunset" data-i18n="themes.sunset">Sunset Orange</option>
+            <option value="contrast" data-i18n="themes.contrast">High Contrast</option>
           </select>
         </div>
 
         <div class="setting-group">
           <label>
             <input type="checkbox" id="alwaysOnTopCheck" checked>
-            Always on Top
+            <span data-i18n="settings.alwaysOnTop">Always on Top</span>
           </label>
         </div>
 
         <div class="setting-group">
           <label>
             <input type="checkbox" id="autoScrollCheck" checked>
-            Auto-scroll to new messages
+            <span data-i18n="settings.autoScroll">Auto-scroll to new messages</span>
           </label>
         </div>
 
         <div class="setting-group">
           <label>
             <input type="checkbox" id="showTimestampsCheck" checked>
-            Show Timestamps
+            <span data-i18n="settings.showTimestamps">Show Timestamps</span>
           </label>
         </div>
 
         <div class="setting-group">
           <label>
             <input type="checkbox" id="showOriginalCheck" checked>
-            Show Original Message
+            <span data-i18n="settings.showOriginal">Show Original Message</span>
           </label>
         </div>
 
         <div class="setting-group">
           <label>
             <input type="checkbox" id="saveHistoryCheck" checked>
-            Save Chat History
+            <span data-i18n="settings.saveHistory">Save Chat History</span>
           </label>
         </div>
 
         <div class="setting-group">
-          <label for="maxHistoryInput">Max History Lines:</label>
+          <label for="maxHistoryInput" data-i18n="settings.maxHistoryLines">Max History Lines:</label>
           <input type="number" id="maxHistoryInput" min="100" max="10000" value="1000" step="100">
         </div>
 
         <div class="setting-group">
-          <button class="btn" id="selectPathBtn">Select Crossout Logs Path</button>
-          <div class="setting-info" id="currentPath">Path: Auto-detect</div>
+          <button class="btn" id="selectPathBtn" data-i18n="settings.selectPath">Select Crossout Logs Path</button>
+          <div class="setting-info" id="currentPath" data-i18n="settings.pathAuto">Path: Auto-detect</div>
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn" id="saveSettingsBtn">Save Settings</button>
+        <button class="btn" id="saveSettingsBtn" data-i18n="settings.save">Save Settings</button>
       </div>
     </div>
   </div>
@@ -192,17 +213,18 @@
   <div class="modal hidden" id="historyModal">
     <div class="modal-content">
       <div class="modal-header">
-        <h2>Chat History</h2>
+        <h2 data-i18n="history.title">Chat History</h2>
         <button class="modal-close" id="closeHistoryBtn">✕</button>
       </div>
       <div class="modal-body">
         <div class="history-controls">
-          <button class="btn-small" id="exportHistoryBtn">Export</button>
-          <button class="btn-small" id="clearHistoryBtn">Clear All</button>
-          <input type="text" id="historySearchInput" placeholder="Search history...">
+          <button class="btn-small" id="exportHistoryBtn" data-i18n="history.export">Export</button>
+          <button class="btn-small" id="clearHistoryBtn" data-i18n="history.clearAll">Clear All</button>
+          <input type="text" id="historySearchInput" placeholder="Search history..."
+            data-i18n-placeholder="history.searchPlaceholder">
         </div>
         <div class="history-container" id="historyContainer">
-          <p class="history-empty">No history available</p>
+          <p class="history-empty" data-i18n="history.noHistory">No history available</p>
         </div>
       </div>
     </div>

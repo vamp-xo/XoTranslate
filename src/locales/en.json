@@ -1,0 +1,119 @@
+{
+    "app": {
+        "title": "XoTranslate"
+    },
+    "titlebar": {
+        "settings": "Settings",
+        "history": "History",
+        "minimize": "Minimize",
+        "close": "Close"
+    },
+    "status": {
+        "ready": "Ready",
+        "searching": "Searching for Crossout logs...",
+        "foundLogs": "Found logs at:",
+        "monitoring": "Monitoring:",
+        "watching": "Watching for new messages...",
+        "stopped": "Stopped watching",
+        "starting": "Starting..."
+    },
+    "buttons": {
+        "start": "Start",
+        "stop": "Stop",
+        "starting": "Starting...",
+        "stopping": "Stopping..."
+    },
+    "filters": {
+        "general": "General",
+        "search": "Search",
+        "battle": "Battle",
+        "clan": "Clan",
+        "party": "Party",
+        "private": "Private"
+    },
+    "welcome": {
+        "title": "Welcome to XoTranslate",
+        "subtitle": "Click \"Start\" to begin monitoring chat messages.",
+        "feature1": "Select the language to translate to in the settings.",
+        "feature2": "Report issues and receive updates here:",
+        "feature3": "XoTranslate does not perform game hooks, it simply pulls your chat log.",
+        "feature4": "Made by V A M P",
+        "discord": "Discord Server"
+    },
+    "settings": {
+        "title": "Settings",
+        "close": "Close",
+        "save": "Save Settings",
+        "translationLanguage": "Translation Language:",
+        "interfaceLanguage": "Interface Language:",
+        "windowOpacity": "Window Opacity:",
+        "fontSize": "Font Size:",
+        "theme": "Theme:",
+        "alwaysOnTop": "Always on Top",
+        "autoScroll": "Auto-scroll to new messages",
+        "showTimestamps": "Show Timestamps",
+        "showOriginal": "Show Original Message",
+        "saveHistory": "Save Chat History",
+        "maxHistoryLines": "Max History Lines:",
+        "selectPath": "Select Crossout Logs Path",
+        "pathAuto": "Path: Auto-detect"
+    },
+    "themes": {
+        "dark": "Dark",
+        "light": "Light",
+        "blue": "Blue",
+        "purple": "Midnight Purple",
+        "green": "Forest Green",
+        "sunset": "Sunset Orange",
+        "contrast": "High Contrast"
+    },
+    "fontSizes": {
+        "small": "Small",
+        "medium": "Medium",
+        "large": "Large"
+    },
+    "languages": {
+        "en": "English",
+        "ru": "Russian",
+        "fr": "French",
+        "es": "Spanish",
+        "it": "Italian",
+        "de": "German",
+        "tr": "Turkish",
+        "pt": "Portuguese",
+        "ja": "Japanese",
+        "ko": "Korean",
+        "zh": "Chinese"
+    },
+    "history": {
+        "title": "Chat History",
+        "close": "Close",
+        "export": "Export",
+        "clearAll": "Clear All",
+        "searchPlaceholder": "Search history...",
+        "noHistory": "No history available",
+        "noMatches": "No matches found"
+    },
+    "search": {
+        "placeholder": "Search messages...",
+        "search": "Search",
+        "clear": "Clear"
+    },
+    "messages": {
+        "original": "Original:",
+        "settingsSaved": "Settings saved successfully!",
+        "pathUpdated": "Log path updated!",
+        "historyExported": "History exported successfully!",
+        "historyCleared": "History cleared!",
+        "confirmClearHistory": "Are you sure you want to clear all chat history?",
+        "failedToStart": "Failed to start"
+    },
+    "errors": {
+        "noLogs": "Could not find Crossout logs directory. Please select it manually.",
+        "noChatLog": "chat.log not found. Please write something in the in-game chat and try again.",
+        "translationError": "Translation error",
+        "chatWatcherError": "Chat watcher error",
+        "startFailed": "Failed to start",
+        "readError": "Error reading file"
+    }
+}

@@ -3,6 +3,7 @@ const path = require('path');
 const Store = require('electron-store');
 const ChatWatcher = require('./chatWatcher');
 const TranslationService = require('./translationService');
+const i18n = require('./localization');
 
 // Set App User Model ID for Windows taskbar
 if (process.platform === 'win32') {
@@ -45,6 +46,10 @@ const defaultSettings = {
 function createWindow() {
   // Load settings from store
   settings = { ...defaultSettings, ...store.get('settings', {}) };
+
+  // Load interface language
+  i18n.setLocale(settings.interfaceLanguage || 'en');
+  console.log(`[App] Interface language: ${i18n.getLocale()}`);
 
   mainWindow = new BrowserWindow({
     width: 600,
@@ -264,6 +269,29 @@ ipcMain.handle('minimize-window', () => {
 
 ipcMain.handle('close-window', () => {
   mainWindow.close();
+});
+
+// Localization handlers
+ipcMain.handle('i18n-get-locale', () => {
+  return i18n.getLocale();
+});
+
+ipcMain.handle('i18n-set-locale', (event, locale) => {
+  const success = i18n.setLocale(locale);
+  if (success) {
+    const settings = store.get('settings', {});
+    settings.interfaceLanguage = locale;
+    store.set('settings', settings);
+  }
+  return { success, locale: i18n.getLocale() };
+});
+
+ipcMain.handle('i18n-get-translations', () => {
+  return i18n.getAllTranslations();
+});
+
+ipcMain.handle('i18n-get-available-locales', () => {
+  return i18n.getAvailableLocales();
 });
 
 function saveToHistory(message) {
